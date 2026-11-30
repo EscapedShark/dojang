@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dojang · sign, don't deposit</title>
+  <meta name="description" content="A trading agent for HSKSwap that works from your signature, not your deposit. You sign a mandate; your tokens stay in your wallet until the moment of each trade.">
+  <link rel="icon" href="/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">
+      <img src="/seal.svg" alt="" width="36" height="36">
+      <span class="brand-name">Dojang</span>
+      <span class="brand-tag">Sign, don’t deposit.</span>
+    </a>
+    <div class="top-right">
+      <span id="net" class="chip">connecting…</span>
+      <span id="agent" class="chip" hidden></span>
+      <button id="connect" class="btn primary" data-action="connect" hidden>Connect wallet</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card chat" aria-label="Conversation with the agent">
+      <div class="card-head"><h2 class="card-title">Tell the agent what you want</h2></div>
+      <div id="thread" class="thread" aria-live="polite"></div>
+      <div id="suggest" class="suggest"></div>
+      <div id="engine-note" class="engine-note"></div>
+      <form id="composer" class="composer">
+        <label class="sr" for="say">Message</label>
+        <textarea id="say" rows="1" placeholder="Buy 100 USDT of WBTC at 59,000 or lower" autocomplete="off"></textarea>
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="work">
+      <div id="strip"></div>
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button class="tab" role="tab" data-tab="mandates">Mandates<span class="count" id="count-mandates"></span></button>
+        <button class="tab" role="tab" data-tab="positions">Positions &amp; P&amp;L</button>
+        <button class="tab" role="tab" data-tab="market">Market</button>
+        <button class="tab" role="tab" data-tab="ledger">Public ledger<span class="count" id="count-ledger"></span></button>
+      </nav>
+      <div id="panel" role="tabpanel"></div>
+    </section>
+  </main>
+
+  <dialog id="allowance">
+    <form class="dlg" method="dialog" id="allowance-form">
+      <h2>Set an allowance</h2>
+      <p>This is the most Dojang can pull from your wallet for this token under this allowance, across all your mandates, and the date after which it can pull nothing. You sign it; no funds move.</p>
+      <p class="dlg-note">The first time for a token, your wallet also sends the standard approval that lets Permit2 work for it. That approval is unlimited, as is usual for Permit2. What Dojang can reach is only the amount you sign here.</p>
+      <div class="field">
+        <label for="al-token">Token</label>
+        <select id="al-token"></select>
+      </div>
+      <div class="field">
+        <label for="al-amount">Total amount</label>
+        <input id="al-amount" inputmode="decimal" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="al-days">Valid for (days)</label>
+        <input id="al-days" inputmode="decimal" value="7" autocomplete="off" required>
+      </div>
+      <ol class="steps" id="al-steps"></ol>
+      <div class="dlg-error" id="al-error" hidden></div>
+      <div class="dlg-actions">
+        <button class="btn" type="button" data-action="close-allowance">Cancel</button>
+        <button class="btn primary" type="submit" id="al-submit">Sign allowance</button>
+      </div>
+      <p class="dlg-note">Signed an allowance for this token before and not sure it was ever used? Until it is used or voided, whoever holds that signature can put it on chain. <button class="btn small quiet" type="button" data-action="void-signatures">Void unused signatures</button></p>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

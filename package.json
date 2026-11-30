@@ -1,0 +1,29 @@
+{
+  "name": "dojang",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Signed trading mandates for HSKSwap: the agent gets your signature, not your funds.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node engine/src/main.ts",
+    "fork": "node engine/scripts/fork.ts",
+    "deploy": "node engine/scripts/deploy.ts",
+    "abi": "forge build && node engine/scripts/gen-abi.ts",
+    "typecheck": "tsc --noEmit -p engine",
+    "test": "node --test engine/test/*.test.ts",
+    "test:fork": "node engine/test/fork.e2e.ts",
+    "test:contracts": "forge test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2"
+  }
+}

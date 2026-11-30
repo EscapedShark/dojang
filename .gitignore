@@ -1,0 +1,17 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+
+# build output
+out/
+cache/
+broadcast/
+node_modules/
+
+# runtime data written by the engine
+data/
+# the local fork is redeployed on every start
+deployments/fork.json
+*.log
+.DS_Store

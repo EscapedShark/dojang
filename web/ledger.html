@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dojang · public ledger</title>
+  <meta name="description" content="The executions of the Dojang contract, read from HSK Chain by your own browser.">
+  <link rel="icon" href="seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="seal.svg" alt="" width="36" height="36">
+      <span class="brand-name">Dojang</span>
+      <span class="brand-tag">Public ledger</span>
+    </a>
+    <div class="top-right"><span id="net" class="chip">connecting…</span></div>
+  </header>
+  <main class="layout" style="grid-template-columns:minmax(0,1fr);max-width:1100px">
+    <section>
+      <div class="card hero" style="margin-bottom:14px">
+        <h1>Check it yourself.</h1>
+        <p>This page has no server behind it. Your browser asks an HSK Chain node for the events of the Dojang contract and shows what it gets: the trades the contract settled, for every wallet, by every executor, over the blocks named below. Nothing here comes from us.</p>
+        <div class="held" id="held"></div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="card">
+        <div class="card-head"><h2 class="card-title">Executions</h2><span class="muted" style="font-size:13px" id="source"></span></div>
+        <div class="pad" id="fills"><div class="empty">Reading the chain…</div></div>
+      </div>
+      <p class="chart-caption" style="margin-top:12px" id="how"></p>
+    </section>
+  </main>
+  <script type="module" src="ledger.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+[profile.default]
+src = "contracts/src"
+test = "contracts/test"
+script = "contracts/script"
+out = "out"
+cache_path = "cache"
+libs = ["lib"]
+solc = "0.8.34"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 10_000
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+]
+
+[profile.default.fuzz]
+runs = 64
+
+[rpc_endpoints]
+hsk_mainnet = "https://mainnet.hsk.xyz"
+hsk_testnet = "https://testnet.hsk.xyz"
+
+[fmt]
+line_length = 120
+tab_width = 4
+bracket_spacing = false
+
+[lint]
+# Each of these was looked at and is intended here:
+#   block-timestamp        mandates are time-bound by design; a sequencer can shift time by seconds, not by a mandate's hours
+#   reentrancy-events      every entry point that moves tokens is nonReentrant (see Hostile.t.sol)
+#   unsafe-typecast        each narrowing cast follows an explicit bound check, noted where it happens
+#   unused-return          only the first two of slot0()'s values and the first of observe()'s are needed
+#   environment-read-across-mutation   tests move time on purpose
+exclude_lints = ["block-timestamp", "reentrancy-events", "unsafe-typecast", "unused-return", "environment-read-across-mutation"]

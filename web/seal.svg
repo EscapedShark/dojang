@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dojang seal">
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="#c2362b"/>
+  <rect x="10" y="10" width="44" height="44" rx="5" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/>
+  <text x="32" y="30.5" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Serif KR','Noto Sans KR','Malgun Gothic',serif" font-size="19" font-weight="700" fill="#fff">도</text>
+  <text x="32" y="49.5" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Serif KR','Noto Sans KR','Malgun Gothic',serif" font-size="19" font-weight="700" fill="#fff">장</text>
+</svg>
