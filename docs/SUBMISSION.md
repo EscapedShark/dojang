@@ -19,7 +19,7 @@ AI Agent Trading
 - Repository: https://github.com/EscapedShark/dojang
 - Demo video: [YouTube URL]
 - Contract: [explorer URL of the deployed contract, or delete this line if it is not deployed yet]
-- Live ledger: [GitHub Pages URL ending in /web/ledger.html, or delete this line if it is not deployed yet]
+- Live ledger: https://escapedshark.github.io/dojang/web/ledger.html [delete this line if the contract is not deployed when you submit: the page then has nothing to list]
 
 ## Description
 

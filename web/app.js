@@ -985,7 +985,13 @@ if (window.ethereum?.on) {
   try {
     state.config = await api('/api/config');
   } catch {
-    $('#net').textContent = 'engine unreachable';
+    // Served without its engine (a static host such as GitHub Pages, or the engine is down). The
+    // page says what it is and where to go, rather than sit there waiting.
+    $('#net').textContent = 'no engine here';
+    $('#say').disabled = true;
+    $('#composer button').disabled = true;
+    $('#thread').innerHTML = '<div class="msg bot">This is the Dojang app. It works together with the Dojang engine, and no engine is running at this address. To try it, run it yourself: the repository shows how, in two minutes, on a private copy of the chain.</div>';
+    $('#panel').innerHTML = '<div class="card empty">What needs no engine is the <a href="ledger.html">public ledger</a>: the contract\'s executions, read from the chain by your own browser. The source is at <a href="https://github.com/EscapedShark/dojang">github.com/EscapedShark/dojang</a>.</div>';
     return;
   }
   renderHeader();

@@ -148,7 +148,7 @@ Without `AGENT_PRIVATE_KEY` the engine still runs: it watches, drafts, stores si
 
 To stop the agent at once, create a file named `PAUSE` in its data folder (`data/<network>/PAUSE`). It keeps watching and sends nothing.
 
-**A ledger anyone can check.** [`web/ledger.html`](web/ledger.html) is a page with no server behind it: the visitor's browser reads the contract's events from an HSK Chain node and lists every trade settled since the deployment block, plus what the contract holds right now of the tokens it trades (nothing). It checks that the node is on the right chain, and that what the node returns is what it should be before showing it. It finds the contract in `deployments/`, so once that file is committed, GitHub Pages serving this repository shows the live ledger at `…/web/ledger.html`.
+**A ledger anyone can check.** [`web/ledger.html`](web/ledger.html) is a page with no server behind it: the visitor's browser reads the contract's events from an HSK Chain node and lists every trade settled since the deployment block, plus what the contract holds right now of the tokens it trades (nothing). It checks that the node is on the right chain, and that what the node returns is what it should be before showing it. It finds the contract in `deployments/`, so once that file is committed it shows the live ledger at <https://escapedshark.github.io/dojang/web/ledger.html>, where GitHub Pages serves this repository as it is. Until a deployment is recorded the page says so.
 
 The chat uses Claude when `ANTHROPIC_API_KEY` is set (model `claude-opus-5-5` unless `DOJANG_MODEL` says otherwise) and a built-in parser when it is not, or once the model has answered `DOJANG_CHAT_DAILY_LIMIT` messages in a day (500 unless set). Either way it can only read and draft: signing happens in your wallet.
 
@@ -169,6 +169,7 @@ engine/src/api.ts               HTTP API and the web app
 engine/scripts/fork.ts          the local fork with its demo wallet
 web/                            the web app: plain HTML, CSS and JavaScript, no build step
 web/ledger.html                 the public ledger: a static page that reads the chain by itself
+index.html, .nojekyll           for GitHub Pages: the repository is served as static files and lands on the ledger
 docs/SECURITY.md                what is enforced, what is not, and what the review found
 docs/DEMO_SCRIPT.md             the demo video, shot by shot
 docs/SUBMISSION.md              the text for the hackathon submission

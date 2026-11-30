@@ -98,9 +98,25 @@ npm start
 - `docs/SUBMISSION.md`：填上 Contract 链接，以及"What has been verified"最后一条。
 - 录视频时可以把第 6 段换成真实的浏览器页面（见 `docs/DEMO_SCRIPT.md`）。
 
-### 8. 打开公开账本页面（给评委的在线链接）
+### 8. 让公开账本页面显示你的部署（给评委的在线链接）
 
-`web/ledger.html` 是一个不需要服务器的页面：访问者的浏览器自己去链上读合约事件，统计部署以来的全部成交，列出最近 200 笔，并显示合约当前持有的余额（应当是零）。把 `deployments/testnet.json` 提交并推送到 GitHub 之后，在仓库的 Settings → Pages 里选择 Deploy from a branch、`main` 分支、根目录，页面地址就是 `https://<你的用户名>.github.io/<仓库名>/web/ledger.html`。把这个地址填进提交文案的 Live ledger 一栏。
+`web/ledger.html` 是一个不需要服务器的页面：访问者的浏览器自己去链上读合约事件，统计部署以来的全部成交，列出最近 200 笔，并显示合约当前持有的余额（应当是零）。
+
+这个仓库的 GitHub Pages 已经打开，页面地址是 <https://escapedshark.github.io/dojang/web/ledger.html>。在部署记录提交之前，它显示的是"No deployment is recorded yet"。你要做的只有一步：把第 4 步生成的 `deployments/testnet.json` 提交并推送。
+
+```bash
+git add deployments/testnet.json
+```
+
+```bash
+git commit -m "Record the testnet deployment"
+```
+
+```bash
+git push
+```
+
+推送后一两分钟页面就会列出成交。这个地址已经填在提交文案的 Live ledger 一栏。
 
 ### 9.（可选）在区块浏览器上验证合约源码
 
